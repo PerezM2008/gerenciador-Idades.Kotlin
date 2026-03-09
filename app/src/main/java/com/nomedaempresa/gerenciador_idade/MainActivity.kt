@@ -1,15 +1,23 @@
 package com.nomedaempresa.gerenciador_idade
 
+import android.R
+import android.R.attr.contentDescription
+import android.R.attr.onClick
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -23,8 +31,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.nomedaempresa.gerenciador_idade.ui.theme.GerenciadorIdadeTheme
 
 class MainActivity : ComponentActivity() {
@@ -47,40 +58,92 @@ class MainActivity : ComponentActivity() {
 fun GerenciadorIdadeScreen(modifier: Modifier = Modifier) {
     Column(
         modifier = Modifier
-            .fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .fillMaxSize()
+            .background(Color.White),
+        verticalArrangement = Arrangement.Center,
+
+        horizontalAlignment = Alignment.CenterHorizontally,
+
     ) {
         //Variaveis de Estado
         var idade by remember {
-            mutableStateOf("")
-        }
-
-        var resultadoIdade by remember {
-            mutableStateOf("")
+            mutableStateOf(17)
         }
 
 
-        Text(text = "Qual é a sua idade?")
+        Text(
+            text = "Qual é a sua Idade?",
+            color = Color.Blue,
+            fontSize = 20.sp
+
+        )
 
         Row() {
             Text(text = "Aperte os botões para informar a sua idade")
         }
 
         Row() {
-            //Variavel numero dinamico
+            Text("${idade}")
         }
 
-        Row() {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
+
+            //Botão --
             Button(
-                onClick = {},
+                onClick = {
+                    idade--
+                },
                 colors = ButtonDefaults.buttonColors(
-                    contentColor = Color.Blue
+                    contentColor = Color.Blue,
+                    containerColor = Color.Blue
                 ),
+                shape = RoundedCornerShape(10.dp)
             ) {
                 Icon(
                     imageVector = Icons.Default.KeyboardArrowDown,
-                    contentDescription = "Reduzir"
+                    contentDescription = "Reduzir",
+                    tint = Color.White,
+
+
                 )
+            }
+
+
+            // Botão ++
+            Button(
+                onClick = {
+                    idade++
+                },
+                colors = ButtonDefaults.buttonColors(
+                    contentColor = Color.Blue,
+                    containerColor = Color.Blue
+                ),
+                shape = RoundedCornerShape(10.dp)
+
+
+            ) {
+                Icon(
+                    imageVector = Icons.Default.KeyboardArrowUp,
+                    contentDescription = "Reduzir",
+                    tint = Color.White
+
+                )
+            }
+
+
+
+        } //Row Buttons
+
+        Row() {
+            if (idade >= 18){
+                Text("Voce é MAIOR de Idade")
+
+            } else if (idade <= 0){
+                idade = 0
+            } else {
+                Text("Voce é menor de Idade")
             }
         }
     }
